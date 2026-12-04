@@ -6,6 +6,7 @@ The application combines manual health logging with Oura Ring integration, allow
 
 ## Live Demo
 
+[Live Remo](../body-script/public/imgs/landingPage.jpg)
 [https://body-script-1.onrender.com](https://body-script-1.onrender.com)
 
 ## Features
