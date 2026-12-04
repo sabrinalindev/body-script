@@ -1,0 +1,104 @@
+<%- include('partials/header') -%>
+<div class="container">
+
+  <a href="/calendar">Calendar</a>
+  <h1>Daily log</h1>
+  <p><%= user.userName %></p>
+
+  <% const isEditing = !!dailyLog; %>
+  <form action="<%= isEditing
+    ? '/dailyLog/' + dailyLog._id + '?_method=PUT'
+    : '/dailyLog' %>" method="POST">
+
+    <!-- Date-->
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date"
+        value="<%= selectedDate %>"
+        <%= isEditing ? "readonly" : "" %>
+        required>
+    <!-- Flow-->
+    <fieldset>
+      <legend>Flow</legend>
+      <% const flows = ["none", "spotting", "light", "medium", "heavy"]; %>
+      <% flows.forEach(function(flow) { %>
+        <label>
+          <input type="radio" name="flow" value="<%= flow %>"
+            <%= flow === (isEditing ? dailyLog.flow : "none") 
+            ? "checked" : "" %>
+          >
+          <%= flow %>
+        </label>
+      <% }) %>
+    </fieldset>
+    <fieldset>
+      <legend>Period Start</legend>
+  
+      <label>
+          <input type="checkbox"
+              name="periodStart"
+              value="true"
+              <%= isEditing && dailyLog.periodStart
+                  ? "checked" : "" %>
+          >
+          My period started on this date
+      </label>
+  </fieldset>
+
+    <!--SYMPTOMS-->
+    <fieldset>
+      <legend>Symptoms</legend>
+      
+      <% const categories = ["body", "mood", "digestion"]; %>
+      <% categories.forEach(function(category) { %>
+      
+          <h4><%= category %></h4>
+          <% symptoms.filter(s => s.category === category)
+          .forEach(function(symptom) { %>
+            <label>
+              <input type="checkbox" name="symptoms"
+                  value="<%= symptom.name %>"
+                  <%= isEditing && dailyLog.symptoms.some(
+                       s => s.name === symptom.name
+                  ) ? "checked" : "" %>
+             >
+            <%= symptom.name %>
+            </label>
+          <% }) %>
+          <% }) %>
+    </fieldset>
+
+    <!---NOTES-->
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes"><%= isEditing ? dailyLog.notes : "" %></textarea>
+
+    <button type="submit">
+      <%= isEditing ? "Update day" : "Save day" %>
+  </button>
+  </form>
+  
+  <% if (isEditing) { %>
+
+    <form
+        action="/dailyLog/<%= dailyLog._id %>?_method=DELETE"
+        method="POST"
+        onsubmit="return confirm('Delete this daily log?')"
+    >
+        <button type="submit">Delete day</button>
+    </form>
+
+  <% } %>
+    <%- include('partials/ouradata', {
+      connected: ouraConnected,
+      readiness: ouraReadiness,
+      ouraError: ouraError
+    }) %>
+
+    <% if (ouraConnected && readinessHistory.length > 0) { %>
+
+      <%- include('partials/ourachart', {
+          readinessHistory: readinessHistory
+      }) %>
+  
+    <% } %>
+</div>
+<%- include('partials/footer') -%>

@@ -1,0 +1,34 @@
+<section>
+    <h2>Oura Ring</h2>
+
+    <% if (!connected) { %>
+
+        <a href="/oura/connect">Connect Oura Ring</a>
+
+    <% } else if (ouraError) { %>
+
+        <p>Unable to load Oura data. Please try again later.</p>
+
+    <% } else if (readiness) { %>
+
+        <div>
+            <h3>Readiness Score</h3>
+            <p><%= readiness.score ?? "N/A" %></p>
+        </div>
+
+        <div>
+            <h3>Temperature Deviation</h3>
+            <p><%= readiness.temperature_deviation ?? "N/A" %> °C</p>
+        </div>
+
+        <div>
+            <h3>Temperature Trend</h3>
+            <p><%= readiness.temperature_trend_deviation ?? "N/A" %> °C</p>
+        </div>
+
+    <% } else { %>
+
+        <p>No Oura data available for this date.</p>
+
+    <% } %>
+</section>

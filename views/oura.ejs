@@ -1,0 +1,72 @@
+<%- include('partials/header') -%>
+
+<div class="container">
+
+    <a href="/calendar">Back to Calendar</a>
+
+    <h1>Oura Ring</h1>
+
+    <% if (!connected) { %>
+
+        <h2>Connect your Oura Ring</h2>
+
+        <p>Connect your Oura Ring to access your health data.</p>
+
+        <a href="/oura/connect">Connect Oura Ring</a>
+
+    <% } else { %>
+
+        <h2>Oura Ring Connected</h2>
+
+        <form action="/oura/disconnect" method="POST">
+            <button type="submit">Disconnect Oura</button>
+        </form>
+
+        <section>
+            <h2>Readiness</h2>
+        
+            <% if (readiness.length > 0) { %>
+        
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Readiness Score</th>
+                            <th>Temperature Deviation</th>
+                        </tr>
+                    </thead>
+        
+                    <tbody>
+                        <% readiness.forEach(record => { %>
+                            <tr>
+                                <td><%= record.day %></td>
+                                <td><%= record.score ?? "N/A" %></td>
+                                <td><%= record.temperature_deviation ?? "N/A" %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+        
+            <% } else { %>
+                <p>No readiness data available.</p>
+            <% } %>
+        </section>
+
+        <section>
+            <h2>Sleep</h2>
+            <div id="sleep"></div>
+        </section>
+
+        <% if (readiness.length > 0) { %>
+
+            <%- include('partials/ourachart', {
+                readinessHistory: readiness
+            }) %>
+        
+        <% } %>
+
+    <% } %>
+
+</div>
+
+<%- include('partials/footer') -%>

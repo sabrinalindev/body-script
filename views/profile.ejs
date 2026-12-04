@@ -1,0 +1,49 @@
+<%- include('partials/header') -%>
+
+<div class="container">
+
+    <h1>Welcome, <%= user.userName %></h1>
+
+    <!-- USER PROFILE -->
+    <section>
+        <h2>My Profile</h2>
+
+        <p><strong>Username:</strong> <%= user.userName %></p>
+        <p><strong>Email:</strong> <%= user.email %></p>
+    </section>
+
+    <!-- CYCLE INFO -->
+    <%- include('partials/cycle') %>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"></script>
+    <script src="/js/cycle.js"></script>
+    
+    <!-- CALENDAR -->
+    <section>
+        <h2>My Calendar</h2>
+        <p>View your daily records.</p>
+
+        <a href="/calendar">View Calendar</a>
+    </section>
+
+    <!-- DAILY LOG -->
+    <section>
+        <h2>Daily Log</h2>
+        <p>Record your flow, symptoms and daily notes.</p>
+
+        <a href="/dailyLog">Log Today</a>
+    </section>
+
+    <!-- OURA RING -->
+    <section>
+        <h2>Oura Ring</h2>
+        <p>View your readiness and biometric trends.</p>
+
+        <a href="/oura">View Oura Data</a>
+    </section>
+
+    <!-- LOGOUT -->
+    <a href="/logout">Logout</a>
+
+</div>
+
+<%- include('partials/footer') -%>
