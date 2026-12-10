@@ -1,0 +1,248 @@
+<%- include('partials/header') -%>
+
+<main class="container py-4">
+
+    <!-- Page Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <h2 class="h3 mb-0">Daily Log</h2>
+
+        <a href="/calendar" class="btn btn-outline-primary">
+            Back to calendar
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Daily Log Form -->
+        <section class="col-12 col-lg-7">
+
+            <div class="card p-4">
+
+                <% const isEditing = !!dailyLog; %>
+
+                <form action="<%= isEditing
+                    ? '/dailyLog/' + dailyLog._id + '?_method=PUT'
+                    : '/dailyLog' %>" method="POST">
+
+                    <!-- Date -->
+                    <div class="mb-4">
+
+                        <label for="date" class="form-label">
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="date"
+                            name="date"
+                            value="<%= selectedDate %>"
+                            <%= isEditing ? "readonly" : "" %>
+                            required
+                        >
+
+                    </div>
+
+                    <!-- Flow -->
+                    <fieldset class="mb-4">
+
+                        <legend class="h5 mb-3">
+                            Menstrual Flow
+                        </legend>
+
+                        <% const flows = ["none", "spotting", "light", "medium", "heavy"]; %>
+
+                        <div class="d-flex flex-wrap gap-3">
+
+                            <% flows.forEach(function(flow) { %>
+
+                                <label class="form-check-label text-capitalize">
+
+                                    <input
+                                        class="form-check-input me-1"
+                                        type="radio"
+                                        name="flow"
+                                        value="<%= flow %>"
+                                        <%= flow === (isEditing ? dailyLog.flow : "none")
+                                            ? "checked" : "" %>
+                                    >
+
+                                    <%= flow %>
+
+                                </label>
+
+                            <% }) %>
+
+                        </div>
+
+                    </fieldset>
+
+                    <hr>
+
+                    <!-- Period Start -->
+                    <fieldset class="mb-4">
+
+                        <legend class="h5 mb-3">
+                            Period Start
+                        </legend>
+
+                        <label class="form-check-label">
+
+                            <input
+                                class="form-check-input me-2"
+                                type="checkbox"
+                                name="periodStart"
+                                value="true"
+                                <%= isEditing && dailyLog.periodStart
+                                    ? "checked" : "" %>
+                            >
+
+                            My period started on this date
+
+                        </label>
+
+                    </fieldset>
+
+                    <hr>
+
+                    <!-- Symptoms -->
+                    <fieldset class="mb-4">
+
+                        <legend class="h5 mb-3">
+                            Symptoms
+                        </legend>
+
+                        <% const categories = ["body", "mood", "digestion"]; %>
+
+                        <% categories.forEach(function(category) { %>
+
+                            <div class="mb-3">
+
+                                <h4 class="h6 text-capitalize text-primary mb-3">
+                                    <%= category %>
+                                </h4>
+
+                                <div class="d-flex flex-wrap gap-3">
+
+                                    <% symptoms.filter(s => s.category === category)
+                                        .forEach(function(symptom) { %>
+
+                                        <label class="form-check-label">
+
+                                            <input
+                                                class="form-check-input me-1"
+                                                type="checkbox"
+                                                name="symptoms"
+                                                value="<%= symptom.name %>"
+                                                <%= isEditing && dailyLog.symptoms.some(
+                                                    s => s.name === symptom.name
+                                                ) ? "checked" : "" %>
+                                            >
+
+                                            <%= symptom.name %>
+
+                                        </label>
+
+                                    <% }) %>
+
+                                </div>
+
+                            </div>
+
+                        <% }) %>
+
+                    </fieldset>
+
+                    <hr>
+
+                    <!-- Notes -->
+                    <div class="mb-4">
+
+                        <label for="notes" class="form-label">
+                            Notes
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="notes"
+                            name="notes"
+                            rows="4"
+                            placeholder="Add any additional observations..."
+                        ><%= isEditing ? dailyLog.notes : "" %></textarea>
+
+                    </div>
+
+                    <!-- Save / Update -->
+                    <button type="submit" class="btn btn-primary">
+
+                        <%= isEditing ? "Update day" : "Save day" %>
+
+                    </button>
+
+                </form>
+
+                <!-- Delete -->
+                <% if (isEditing) { %>
+
+                    <form
+                        class="mt-3"
+                        action="/dailyLog/<%= dailyLog._id %>?_method=DELETE"
+                        method="POST"
+                        onsubmit="return confirm('Delete this daily log?')"
+                    >
+
+                        <button type="submit" class="btn btn-outline-danger">
+                            Delete day
+                        </button>
+
+                    </form>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+        <!-- Optional Wearable Data -->
+        <aside class="col-12 col-lg-5">
+
+            <div class="card p-4">
+
+                <h3 class="h5 mb-2">
+                    Wearable Data
+                </h3>
+
+                <p class="small text-muted mb-4">
+                    Optional · Oura Ring
+                </p>
+
+                <%- include('partials/ouradata', {
+                    connected: ouraConnected,
+                    readiness: ouraReadiness,
+                    sleep: ouraSleep,
+                    activity: ouraActivity,
+                    ouraError: ouraError,
+                    sleepError: sleepError,
+                    activityError: activityError
+                }) %>
+
+                <% if (ouraConnected && readinessHistory.length > 0) { %>
+
+                    <hr>
+
+                    <%- include('partials/ourachart', {
+                        readinessHistory: readinessHistory
+                    }) %>
+
+                <% } %>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    
+</main>
+
+<%- include('partials/footer') -%>

@@ -1,0 +1,120 @@
+<%- include('partials/header') -%>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"></script>
+<script src="/js/cycle.js"></script>
+
+<main class="container py-4">
+
+    <!-- Page Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+        <h2 class="h3 mb-0">Calendar</h2>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <a href="/profile" class="btn btn-outline-primary">Profile</a>
+                
+            <a href="/oura" class="btn btn-outline-primary">Oura</a>
+
+            <a href="/dailyLog" class="btn btn-primary">Daily Log</a>
+
+        </div>
+
+    </div>
+
+    <!-- Calendar -->
+    <div class="card p-3 p-md-4">
+
+        <div id="calendar" data-user-id="<%= user.id %>"></div>
+
+        <!-- Cycle Phase Legend -->
+        <!-- <div class="calendar-legend d-flex flex-wrap gap-3 mt-4">
+
+            <span>
+                <span class="legend-color menstrual"></span>
+                Menstrual Phase
+            </span>
+
+            <span>
+                <span class="legend-color follicular"></span>
+                Follicular Phase
+            </span>
+
+            <span>
+                <span class="legend-color ovulation"></span>
+                Estimated Ovulation
+            </span>
+
+            <span>
+                <span class="legend-color luteal"></span>
+                Luteal Phase
+            </span>
+
+        </div> -->
+
+    </div>
+
+    <p class="small text-muted mt-3">
+        Click a date to view or edit your daily log.
+        Cycle phases are estimates.
+    </p>
+
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const calendarEl = document.getElementById("calendar");
+
+        const userId = calendarEl.dataset.userId;
+
+        const actualPeriodStarts = <%- JSON.stringify(actualPeriodStarts) %>;
+        
+        console.log("Actual Period Starts:", actualPeriodStarts);
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: "dayGridMonth",
+            firstDay: 1,
+
+            headerToolbar: {
+                left: "prev,next today",
+                center: "title",
+                right: ""
+            },
+
+            eventSources: [
+                 {
+                     events: <%- JSON.stringify(events).replace(/</g, "\\u003c") %>
+                },
+            {
+            events: function(fetchInfo, successCallback, failureCallback) {
+                const savedCycle = getCycle(userId);
+
+                const cycleEvents = savedCycle
+                    ? generateMultipleCycles(
+                       savedCycle,
+                       fetchInfo.startStr,
+                       fetchInfo.endStr,
+                       actualPeriodStarts
+                    )
+                    :[];
+
+                successCallback(cycleEvents);
+                }
+             }
+           ],
+
+            dateClick: function(info) {
+                window.location.href = "/dailyLog?date=" + info.dateStr;
+            },
+            eventClick: function(info) {
+                window.location.href =
+                    "/dailyLog?date=" + info.event.startStr;
+            }
+        });
+
+        calendar.render();
+    });
+</script>
+
+<%- include('partials/footer') -%>

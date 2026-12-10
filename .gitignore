@@ -1,0 +1,5 @@
+node_modules
+.env
+.vscode
+journal.md
+.DS_Store

@@ -1,0 +1,52 @@
+<section>
+    <h2>Body Temperature Deviation</h2>
+
+    <canvas id="temperatureChart"></canvas>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    {
+        const readiness = <%- JSON.stringify(readinessHistory).replace(/</g, "\\u003c") %>;
+
+        readiness.sort((a, b) => a.day.localeCompare(b.day));
+
+        const dates = readiness.map(record => record.day);
+
+        const temperatures = readiness.map(
+            record => record.temperature_deviation ?? null
+        );
+
+        const canvas = document.getElementById("temperatureChart");
+        const ctx = canvas.getContext("2d");
+
+        new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: "Temperature Deviation (°C)",
+                    data: temperatures,
+                    borderColor: "rgb(185,131,144)",
+                    backgroundColor: "rgb(207,154,163)",
+                    borderWidth: 2,
+                    pointRadius: 3,
+                    tension: 0.3,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        title: {
+                            display: true,
+                            text: "Temperature Deviation (°C)"
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>

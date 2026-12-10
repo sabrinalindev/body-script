@@ -1,0 +1,342 @@
+ /* color  */
+
+:root {
+    --primary: #87394F;
+    --rose: #CF9AA3;
+    --blush: #F0DDE2;
+    --cream: #FAF8F5;
+    --ink: #302B2D;
+    --line: #E6DFDA;
+}
+
+/* style */
+
+body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--primary);
+    opacity: 0.85;
+}
+
+::selection {
+    background-color: var(--blush);
+    color: var(--ink);
+}
+
+/* header */
+
+.site-header {
+    background-color: var(--cream);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    margin-bottom: 5px;
+}
+
+.brand-tagline {
+    font-size: 0.9rem;
+    color: var(--ink);
+    opacity: 0.7;
+}
+
+/* botton */
+
+.btn {
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    opacity: 0.9;
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.btn:focus {
+    box-shadow: 0 0 0 3px var(--blush);
+}
+
+/* card */
+
+.card {
+    background-color: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.card-title {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.card-header {
+    background-color: var(--blush);
+    border-bottom: 1px solid var(--line);
+}
+
+/* form */
+
+.form-label {
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    background-color: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px var(--blush);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.form-check-input:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px var(--blush);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* calendar  */
+.fc {
+    --fc-border-color: var(--line);
+    --fc-page-bg-color: white;
+    --fc-neutral-bg-color: var(--cream);
+    --fc-today-bg-color: rgba(207, 154, 163, 0.18);
+
+    --fc-button-text-color: white;
+    --fc-button-bg-color: var(--primary);
+    --fc-button-border-color: var(--primary);
+
+    --fc-button-hover-bg-color: #733044;
+    --fc-button-hover-border-color: #733044;
+
+    --fc-button-active-bg-color: #733044;
+    --fc-button-active-border-color: #733044;
+}
+
+.fc .fc-toolbar-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.fc .fc-col-header-cell-cushion,
+.fc .fc-daygrid-day-number {
+    color: var(--ink);
+}
+
+.fc .fc-daygrid-day:hover {
+    cursor: pointer;
+}
+
+.fc .fc-button {
+    border-radius: 5px;
+}
+
+/* footer */
+
+.site-footer {
+    background-color: var(--cream);
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+}
+
+.site-footer p {
+    font-size: 0.85rem;
+}
+
+.site-footer p:first-child {
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+/* media  */
+
+@media (max-width: 576px) {
+    .brand-title {
+        font-size: 2rem;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 1.1rem;
+    }
+
+    .fc .fc-button {
+        font-size: 0.75rem;
+    }
+}
+
+/* landing page */
+
+.hero-eyebrow {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    max-width: 550px;
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+/* .calendar-section */
+
+.calendar-legend {
+    font-size: 0.85rem;
+}
+
+.calendar-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-color {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--line);
+}
+
+.menstrual {
+    background-color: #B85C75;
+}
+
+.follicular {
+    background-color: #F0DDE2;
+}
+
+.ovulation {
+    background-color: #CF9AA3;
+}
+
+.luteal {
+    background-color: #E2B9C4;
+}
+
+#calendar {
+    font-size: 0.9rem;
+}
+
+.text-primary {
+    color: var(--primary) !important;
+}
+
+hr {
+    color: var(--line);
+    opacity: 1;
+}
+
+.form-check-label {
+    cursor: pointer;
+}
+
+.form-check-input {
+    cursor: pointer;
+}
+
+/* Data Tables */
+
+.table {
+    color: var(--ink);
+    border-color: var(--line);
+    font-size: 0.9rem;
+}
+
+.table thead {
+    background-color: var(--blush);
+}
+
+.table th {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.table th,
+.table td {
+    padding: 12px 16px;
+}
+
+.table tbody tr:hover {
+    background-color: var(--cream);
+}
+
+/* Oura  */
+
+.metric-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+    opacity: 0.75;
+    margin-bottom: 6px;
+}
+
+.metric-value {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 0;
+}
+
+.metric-unit {
+    font-size: 1rem;
+    font-weight: 400;
+}

@@ -1,0 +1,125 @@
+<%- include('partials/header') -%>
+
+<main class="container py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+        <h2 class="h3 mb-0">
+            Welcome, <%= user.userName %>
+        </h2>
+
+        <a href="/logout" class="btn btn-outline-primary">
+            Log out
+        </a>
+
+    </div>
+
+    <div class="row g-4 mb-4">
+
+        <section class="col-12 col-md-5">
+
+            <div class="card p-4">
+
+                <h2 class="card-title h5 mb-4">
+                    My Profile
+                </h2>
+
+                <p class="small text-muted mb-1">Username</p>
+                <p class="mb-3">
+                    <%= user.userName %>
+                </p>
+
+                <p class="small text-muted mb-1">Email</p>
+                <p class="mb-0 text-break">
+                    <%= user.email %>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Cycle Settings -->
+        <section class="col-12 col-md-7">
+
+            <div class="card p-4">
+                <%- include('partials/cycle') %>
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="row g-4">
+
+        <section class="col-12 col-md-4">
+
+            <div class="card h-100 p-4">
+
+                <h2 class="card-title h5 mb-3">
+                    My Calendar
+                </h2>
+
+                <p>
+                    View your menstrual cycle and daily records.
+                </p>
+
+                <a href="/calendar"
+                    class="btn btn-outline-primary mt-auto">
+                    View Calendar
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="col-12 col-md-4">
+
+            <div class="card h-100 p-4">
+
+                <h2 class="card-title h5 mb-3">
+                    Daily Log
+                </h2>
+
+                <p>
+                    Record your flow, symptoms and daily notes.
+                </p>
+
+                <a href="/dailyLog"
+                    class="btn btn-outline-primary mt-auto">
+                    Log Today
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="col-12 col-md-4">
+
+            <div class="card h-100 p-4">
+
+                <h2 class="card-title h5 mb-3">
+                    Wearable Data
+                </h2>
+
+                <p>
+                    Optionally connect your Oura Ring to view
+                    readiness scores and temperature trends.
+                </p>
+
+                <a href="/oura"
+                    class="btn btn-outline-primary mt-auto">
+                    View Wearable Data
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"></script>
+<script src="/js/cycle.js"></script>
+
+<%- include('partials/footer') -%>

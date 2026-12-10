@@ -1,0 +1,151 @@
+<section>
+
+    <% if (!connected) { %>
+
+        <p class="small text-muted">
+            Connect your Oura Ring to view your daily health data.
+        </p>
+
+        <a href="/oura/connect" class="btn btn-outline-primary">
+            Connect Oura Ring
+        </a>
+
+    <% } else { %>
+
+        <!-- Readiness Data -->
+
+        <% if (ouraError) { %>
+
+            <p class="small text-muted">
+                Unable to load readiness data.
+            </p>
+
+        <% } else if (readiness) { %>
+
+            <div class="mb-3">
+                <h3 class="metric-label">Readiness Score</h3>
+
+                <p class="metric-value">
+                    <%= readiness.score ?? "N/A" %>
+                </p>
+            </div>
+
+            <hr>
+
+            <div class="mb-3">
+                <h3 class="metric-label">Temperature Deviation</h3>
+
+                <p class="metric-value">
+                    <%= readiness.temperature_deviation ?? "N/A" %>
+
+                    <% if (readiness.temperature_deviation != null) { %>
+                        <span class="metric-unit">°C</span>
+                    <% } %>
+                </p>
+            </div>
+
+            <hr>
+
+            <div class="mb-3">
+                <h3 class="metric-label">Temperature Trend Deviation</h3>
+
+                <p class="metric-value">
+                    <%= readiness.temperature_trend_deviation ?? "N/A" %>
+
+                    <% if (readiness.temperature_trend_deviation != null) { %>
+                        <span class="metric-unit">°C</span>
+                    <% } %>
+                </p>
+            </div>
+
+        <% } else { %>
+
+            <p class="small text-muted">
+                No readiness data available for this date.
+            </p>
+
+        <% } %>
+
+        <hr>
+
+        <!-- Sleep Data -->
+
+        <% if (sleepError) { %>
+
+            <p class="small text-muted">
+                Unable to load sleep data.
+            </p>
+
+        <% } else if (sleep) { %>
+
+            <div class="mb-3">
+                <h3 class="metric-label">Sleep Score</h3>
+
+                <p class="metric-value">
+                    <%= sleep.score ?? "N/A" %>
+                </p>
+            </div>
+
+        <% } else { %>
+
+            <p class="small text-muted">
+                No sleep data available for this date.
+            </p>
+
+        <% } %>
+
+        <hr>
+
+        <!-- Activity Data -->
+
+        <% if (activityError) { %>
+
+            <p class="small text-muted">
+                Unable to load activity data.
+            </p>
+
+        <% } else if (activity) { %>
+
+            <div class="mb-3">
+                <h3 class="metric-label">Activity Score</h3>
+
+                <p class="metric-value">
+                    <%= activity.score ?? "N/A" %>
+                </p>
+            </div>
+
+            <hr>
+
+            <div class="mb-3">
+                <h3 class="metric-label">Steps</h3>
+
+                <p class="metric-value">
+                    <%= activity.steps ?? "N/A" %>
+                </p>
+            </div>
+
+            <hr>
+
+            <div class="mb-3">
+                <h3 class="metric-label">Active Calories</h3>
+
+                <p class="metric-value">
+                    <%= activity.active_calories ?? "N/A" %>
+
+                    <% if (activity.active_calories != null) { %>
+                        <span class="metric-unit">kcal</span>
+                    <% } %>
+                </p>
+            </div>
+
+        <% } else { %>
+
+            <p class="small text-muted">
+                No activity data available for this date.
+            </p>
+
+        <% } %>
+
+    <% } %>
+
+</section>

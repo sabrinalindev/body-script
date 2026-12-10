@@ -1,0 +1,75 @@
+<section>
+    <h2>Daily Health Scores</h2>
+    <canvas id="healthScoresChart"></canvas>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+{
+    const readinessData = <%- JSON.stringify(readiness).replace(/</g, "\\u003c") %>;
+    const sleepData = <%- JSON.stringify(sleep).replace(/</g, "\\u003c") %>;
+    const activityData = <%- JSON.stringify(activity).replace(/</g, "\\u003c") %>;
+
+    const dates = [...new Set([
+        ...readinessData.map(record => record.day),
+        ...sleepData.map(record => record.day),
+        ...activityData.map(record => record.day)
+    ])].sort();
+
+    const readinessScores = dates.map(date =>
+        readinessData.find(record => record.day === date)?.score ?? null
+    );
+
+    const sleepScores = dates.map(date =>
+        sleepData.find(record => record.day === date)?.score ?? null
+    );
+
+    const activityScores = dates.map(date =>
+        activityData.find(record => record.day === date)?.score ?? null
+    );
+
+    const canvas = document.getElementById("healthScoresChart");
+    const ctx = canvas.getContext("2d");
+
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: dates,
+            datasets: [
+                {
+                    label: "Readiness Score",
+                    data: readinessScores,
+                    borderColor: "#87394F",
+                    tension: 0.3
+                },
+                {
+                    label: "Sleep Score",
+                    data: sleepScores,
+                    borderColor: "#7189A6",
+                    tension: 0.3
+                },
+                {
+                    label: "Activity Score",
+                    data: activityScores,
+                    borderColor: "#829B83",
+                    tension: 0.3
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    min: 0,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: "Score"
+                    }
+                }
+            }
+        }
+    });
+}
+</script>
